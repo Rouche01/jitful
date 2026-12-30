@@ -1,11 +1,6 @@
-[package]
-name = "pure-rust-host"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-cit-js = "0.1"
-boa_engine = "0.22"
+[workspace]
+members = ["crates/jitful", "crates/cit-js"]
+resolver = "2"
 
 [profile.release]
 opt-level = 3

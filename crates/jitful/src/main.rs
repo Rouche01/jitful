@@ -185,6 +185,9 @@ fn kernel_script(kernel: &str, n: &str) -> String {
         "fib" => format!(
             "function fib(n) {{ return n < 2 ? n : fib(n - 1) + fib(n - 2); }}\nfib({n})"
         ),
+        "fib-warm" => format!(
+            "function fib(n) {{ return n < 2 ? n : fib(n - 1) + fib(n - 2); }}\nfib({n});fib({n});fib({n})"
+        ),
         "sieve" => format!("{SIEVE_JS}sieveSeg({n})"),
         "sieve-warm" => format!(
             "{SIEVE_JS}sieveSeg({n});sieveSeg({n});sieveSeg({n});sieveSeg({n});sieveSeg({n});sieveSeg({n})"
@@ -225,15 +228,18 @@ fn main() {
     install_host_globals(&mut engine);
 
     if kernel == "module" {
-        let path = args.get(2).expect("usage: pure-rust-host module <file.mjs>");
+        let path = args.get(2).expect("usage: jitful module <file.mjs>");
         run_module(&mut engine, path);
         run_event_loop(&mut engine);
         return;
     }
 
-    let script = if kernel == "eval" {
+    let script = if kernel == "runfile" {
+        let path = args.get(2).expect("usage: jitful runfile <path.js>");
+        std::fs::read_to_string(path).expect("read script")
+    } else if kernel == "eval" {
         args.get(2)
-            .expect("usage: pure-rust-host eval '<js>'")
+            .expect("usage: jitful eval '<js>'")
             .clone()
     } else {
         let default_n = if kernel.starts_with("sieve") { "5000000" } else { "35" };

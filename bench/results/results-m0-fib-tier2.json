@@ -1,0 +1,13 @@
+{
+  "single": {
+    "median_s": 0.1445,
+    "output": "9227465",
+    "stats": "stats: compiled_functions=1 native_calls=1 tier1=1 tier2=0 fallbacks=0"
+  },
+  "warm3": {
+    "median_s": 0.2727,
+    "output": "9227465",
+    "stats": "stats: compiled_functions=1 native_calls=3 tier1=1 tier2=2 fallbacks=0"
+  },
+  "steady_tier2_ms": 64.1
+}

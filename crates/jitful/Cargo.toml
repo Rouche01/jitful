@@ -1,0 +1,10 @@
+[package]
+name = "jitful"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental JS runtime: Boa engine + (patched) cit-js JIT + a first-class host"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+cit-js = { path = "../cit-js" }
+boa_engine = "0.22"
